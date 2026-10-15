@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "updated_at": "2026-08-18",
-  "total_units": 1987,
+  "total_units": 1989,
   "units": [
     {
       "id": "baby/feeding/anti-colic-baby-bottles/2026",
@@ -30797,6 +30797,37 @@
       "domain": "software > itsm > servicenow",
       "last_verified": "2026-09-15",
       "content_preview": "# ServiceNow System Administration: User Roles, ACLs, and Service Portal Configuration  ## 1. Overview, Core Concepts & Scope  One Identity Safeguard for Privileged Sessions 7.1 ServiceNow - Tutorial Copyright 2022 One Identity LLC. ALL RIGHTS RESERVED. This guide contains proprietary information pr"
+    },
+    {
+      "id": "software/coding-rules/js-ts-code-rules",
+      "canonical_question": "What code rules (structure, safety, async, style, lint thresholds) should every JavaScript/TypeScript repo follow, and which are machine-checkable?",
+      "aliases": [
+        "JS TS coding rules",
+        "eslint rule set",
+        "quy tắc code JavaScript TypeScript",
+        "code quality rules js ts",
+        "lint ratchet scope override"
+      ],
+      "entity_type": "coding_rule_set",
+      "domain": "software > coding-rules",
+      "last_verified": "2026-09-29",
+      "content_preview": "# JavaScript / TypeScript — bộ rule code  **rule_set:** `js-ts` · **rule_set_version:** `0.2.0` · **status:** pilot (schema đang thử)  Nguồn: audit pmkit (2026-09-29) + áp thực tế vào `tu-vi-app-poc` (170 file TS, lint lần đầu). Mỗi rule có `origin` để truy nguồn và `evidence` để biết vì sao có. `ki"
+    },
+    {
+      "id": "software/coding-rules/go-code-rules",
+      "canonical_question": "What code rules (layout, errors, context and DB, function size, naming, tests, dependencies, refactoring patterns, lint tuning) should every Go service follow, and which are machine-checkable?",
+      "aliases": [
+        "Go coding rules",
+        "golangci-lint rule set",
+        "quy tắc code Go",
+        "go error wrapping context transaction rules",
+        "go service layering handler repository",
+        "go refactor giant function cyclomatic complexity"
+      ],
+      "entity_type": "coding_rule_set",
+      "domain": "software > coding-rules",
+      "last_verified": "2026-09-29",
+      "content_preview": "# Go — bộ rule code  **rule_set:** `go` · **rule_set_version:** `0.2.0` · **status:** pilot (schema đang thử; số đo đã chạy `golangci-lint` thật)  Nguồn: audit một service Go nhỏ (SQL + HTTP) và lint thật trên hai service Go lớn (mỗi service hàng chục nghìn dòng, vài trăm file). Không chứa tên công "
     },
     {
       "id": "finance/payments/clearing-settlement/rbi-payment-and-settlement-systems-architecture",
