@@ -16,6 +16,16 @@ from extract_tech_notes import (
 )
 from validate_canonical import validate_unit_file
 
+TEMPLATE = os.path.join(os.path.dirname(__file__), "..", "config", "anonymize_rules.template.yaml")
+
+
+@pytest.fixture(autouse=True)
+def _use_template_rules(monkeypatch):
+    """Test không được phụ thuộc config/anonymize_rules.yaml (luật thật, chỉ có ở máy chủ kho)."""
+    original = AnonymizeConfig.load.__func__
+    monkeypatch.setattr(AnonymizeConfig, "load", classmethod(
+        lambda cls, config_path=None, src_dir=None: original(cls, config_path or TEMPLATE, src_dir)))
+
 
 def test_anonymize_text_replaces_emails_and_company():
     raw = (
