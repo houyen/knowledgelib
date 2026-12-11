@@ -25,7 +25,7 @@ KnowledgeLib organizes domain expertise into modular **Knowledge Units** formatt
 | `home/` | 164 | kitchen (37), furniture (33), smart-home (24), office (15), sleep (14), appliances (13), +6 |
 | `consulting/` | 161 | agent-prompts (30), recipes (29), signal-stack (27), compliance-moat (22), oia (20), retail-ai (18), +1 |
 | `finance/` | 141 | saas-benchmarks (27), insurance (17), financial-ops (14), capital-markets (14), payments (13), banking (11), +6 |
-| `self-docs/` | 105 | engine (46), files (19), integration (17), security (13), database (4), operations (3), +2 |
+| `self-docs/` | local only | Internal notes, gitignored; indexed on the machine that has them (see `src/catalog_io.py`) |
 | `computing/` | 87 | laptops (38), data-engineering (19), peripherals (12), networking (9), components (5), telecom (3), +1 |
 | `fitness/` | 49 | equipment (25), wearables (19), recovery (5) |
 | `compliance/` | 41 | privacy (10), startup-legal (7), tax (6), financial (5), bcp (4), esg (4), +2 |
@@ -80,7 +80,7 @@ the client falls back to the legacy English-only index and BM25.
 ```bash
 python3 src/index_health.py --fix                                   # refresh vector (incremental) and chunk indexes
 python3 src/retrieval_eval.py --golden tests/retrieval_eval/golden_deep.json   # details deep inside a unit
-python3 src/retrieval_eval.py                                       # internal-docs golden set
+python3 src/retrieval_eval.py                                       # internal-docs golden set (local only)
 python3 src/retrieval_eval.py --golden tests/retrieval_eval/golden_general.json
 ```
 

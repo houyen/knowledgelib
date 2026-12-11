@@ -6,7 +6,6 @@ Dùng cho Agent chạy trên các repository khác trên cùng máy local để 
 
 import os
 import sys
-import json
 import math
 import re
 from collections import Counter, defaultdict
@@ -17,6 +16,7 @@ from query_miss_log import log_miss
 from embedding import LEGACY_COLLECTION, ML_COLLECTION, load_embedder
 from alias_overlay import load_extra_aliases
 import chunk_index
+from catalog_io import load_catalog
 from chunk_index import tokens as _tokens
 
 try:
@@ -135,8 +135,7 @@ class KnowledgeLibClient:
     def _load_catalog(self) -> dict:
         if not os.path.exists(self.catalog_path):
             raise FileNotFoundError(f"Catalog file not found at: {self.catalog_path}")
-        with open(self.catalog_path, "r", encoding="utf-8") as f:
-            return json.load(f)
+        return load_catalog(self.data_path)
 
     def is_knowledge_query(self, query: str) -> bool:
         """

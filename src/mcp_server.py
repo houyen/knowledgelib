@@ -30,15 +30,10 @@ _CLIENT_CACHE = {"key": None, "client": None}
 
 def _client() -> KnowledgeLibClient:
     """Reuse one client (catalog, BM25 index, embedding model) until catalog.json changes on disk."""
-    path = os.path.join(
-        os.environ.get("KNOWLEDGELIB_PATH", os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))),
-        "catalog.json",
-    )
-    try:
-        mtime = os.path.getmtime(path)
-    except OSError:
-        mtime = None
-    key = (KnowledgeLibClient, path, mtime)
+    root = os.environ.get("KNOWLEDGELIB_PATH", os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+    paths = tuple(os.path.join(root, name) for name in ("catalog.json", "catalog.local.json"))
+    mtimes = tuple(os.path.getmtime(p) if os.path.exists(p) else None for p in paths)
+    key = (KnowledgeLibClient, paths, mtimes)
     if _CLIENT_CACHE["key"] != key:
         _CLIENT_CACHE["client"] = KnowledgeLibClient()
         _CLIENT_CACHE["key"] = key

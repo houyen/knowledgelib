@@ -21,6 +21,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from catalog_io import load_catalog  # noqa: E402
+
 DEFAULT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 COLLECTION = "knowledgelib_units"
 NEAR_DUP_THRESHOLD = 0.95
@@ -214,8 +217,7 @@ def main(argv=None) -> int:
     target_dir = os.path.abspath(args.dir)
     catalog_path = os.path.join(target_dir, "catalog.json")
     try:
-        with open(catalog_path, "r", encoding="utf-8") as f:
-            catalog = json.load(f)
+        catalog = load_catalog(target_dir)
     except (OSError, ValueError) as e:
         print(f"❌ Không đọc được {catalog_path}: {e}", file=sys.stderr)
         return 2

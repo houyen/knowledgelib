@@ -23,9 +23,13 @@ import tempfile
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from catalog_io import is_private, load_catalog  # noqa: E402
+
 REPO_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CATALOG_PATH = os.path.join(REPO_DIR, "catalog.json")
 OVERLAY_PATH = os.path.join(REPO_DIR, "config", "aliases_vi.json")
+LOCAL_OVERLAY_PATH = os.path.join(REPO_DIR, "config", "aliases_vi.local.json")
 
 VI_CHARS = re.compile(
     "[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]", re.I
@@ -149,13 +153,21 @@ def run_gemini(payload: list, model: str, timeout: int) -> dict:
     return parse_response(proc.stdout)
 
 
-def save_overlay(overlay: dict) -> None:
-    os.makedirs(os.path.dirname(OVERLAY_PATH), exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(OVERLAY_PATH), suffix=".tmp")
+def _write_overlay(path: str, overlay: dict) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(dict(sorted(overlay.items())), f, ensure_ascii=False, indent=1)
         f.write("\n")
-    os.replace(tmp, OVERLAY_PATH)
+    os.replace(tmp, path)
+
+
+def save_overlay(overlay: dict) -> None:
+    """Alias của self-docs ghi vào file local, không bao giờ vào file công khai."""
+    private = {k: v for k, v in overlay.items() if is_private(k)}
+    if private or os.path.exists(LOCAL_OVERLAY_PATH):
+        _write_overlay(LOCAL_OVERLAY_PATH, private)
+    _write_overlay(OVERLAY_PATH, {k: v for k, v in overlay.items() if not is_private(k)})
 
 
 def main() -> int:
@@ -170,9 +182,9 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="list pending units, call nothing")
     args = ap.parse_args()
 
-    catalog = load_json(CATALOG_PATH, {})
+    catalog = load_catalog(REPO_DIR)
     units = catalog.get("units", [])
-    overlay = load_json(OVERLAY_PATH, {})
+    overlay = {**load_json(OVERLAY_PATH, {}), **load_json(LOCAL_OVERLAY_PATH, {})}
     pending = select_units(units, overlay, args.ids, args.prefix, args.limit)
     print(f"{len(pending)} unit(s) pending ({len(overlay)} already in overlay)")
     if args.dry_run or not pending:

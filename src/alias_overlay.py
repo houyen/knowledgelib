@@ -15,13 +15,13 @@ import json
 import os
 
 OVERLAY_RELATIVE_PATH = os.path.join("config", "aliases_vi.json")
+# self-docs chỉ ở máy này (gitignored), xem catalog_io.
+LOCAL_OVERLAY_RELATIVE_PATH = os.path.join("config", "aliases_vi.local.json")
 
 _CACHE = {}
 
 
-def load_extra_aliases(repo_dir: str) -> dict:
-    """Return {unit_id: [aliases]}; empty when the overlay file is missing or unreadable."""
-    path = os.path.join(repo_dir, OVERLAY_RELATIVE_PATH)
+def _load_file(path: str) -> dict:
     try:
         mtime = os.path.getmtime(path)
     except OSError:
@@ -41,6 +41,14 @@ def load_extra_aliases(repo_dir: str) -> dict:
     } if isinstance(raw, dict) else {}
     _CACHE[path] = (mtime, data)
     return data
+
+
+def load_extra_aliases(repo_dir: str) -> dict:
+    """Return {unit_id: [aliases]} from the public and local overlays; missing/unreadable files are skipped."""
+    out = {}
+    for relative in (OVERLAY_RELATIVE_PATH, LOCAL_OVERLAY_RELATIVE_PATH):
+        out.update(_load_file(os.path.join(repo_dir, relative)))
+    return out
 
 
 def merged_aliases(unit: dict, extra: dict) -> list:

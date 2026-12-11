@@ -83,3 +83,10 @@ CLAUDE.md
 skills-lock.json
 AGENTS.md
 .gitnexus
+
+# Tài liệu nội bộ: chỉ giữ ở máy, không đưa lên GitHub (xem src/catalog_io.py)
+/self-docs/
+catalog.local.json
+config/aliases_vi.local.json
+tests/retrieval_eval/golden_selfdocs.json
+tests/retrieval_eval/*_private.json

@@ -8,6 +8,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
 import retrieval_eval as re_  # noqa: E402
+from catalog_io import load_catalog  # noqa: E402
 
 GOLDEN = os.path.join(ROOT, "tests", "retrieval_eval", "golden_selfdocs.json")
 # Sàn hồi quy, thấp hơn đo thật (~0.74 ngày 2026-10-15) để không flaky; nâng dần khi retrieval cải thiện.
@@ -41,17 +42,22 @@ def test_load_golden_rejects_bad_rows(tmp_path):
         re_.load_golden(str(p))
 
 
-@pytest.mark.parametrize("name", ["golden_selfdocs", "golden_deep", "golden_deep_control", "golden_deep_holdout"])
+@pytest.mark.parametrize("name", ["golden_selfdocs", "golden_deep", "golden_deep_control", "golden_deep_holdout",
+                                  "golden_deep_private", "golden_deep_control_private",
+                                  "golden_deep_holdout_private"])
 def test_golden_ids_exist_in_catalog(name):
     """Golden set mục nát (đáp án trỏ unit đã đổi tên/xoá) làm số đo vô nghĩa."""
-    with open(os.path.join(ROOT, "catalog.json"), encoding="utf-8") as f:
-        known = {u["id"] for u in json.load(f)["units"]}
     path = os.path.join(ROOT, "tests", "retrieval_eval", f"{name}.json")
+    if not os.path.exists(path):
+        pytest.skip("bộ golden riêng tư, chỉ có ở máy chủ kho")
+    known = {u["id"] for u in load_catalog(ROOT)["units"]}
     stale = [(r["q"], g) for r in re_.load_golden(path) for g in r["gold"] if g not in known]
     assert not stale, f"golden trỏ unit không còn trong catalog: {stale}"
 
 
 def test_live_recall_floor():
+    if not os.path.exists(GOLDEN):
+        pytest.skip("bộ golden riêng tư, chỉ có ở máy chủ kho")
     chromadb = pytest.importorskip("chromadb")  # noqa: F841
     from agent_client import KnowledgeLibClient
 

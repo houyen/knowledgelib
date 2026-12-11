@@ -23,6 +23,9 @@ import argparse
 import hashlib
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from catalog_io import load_catalog, save_catalog  # noqa: E402
+
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 def _repo_dir() -> str:
@@ -246,9 +249,8 @@ def update_catalog_and_vector_db(new_unit_entries: list = None, sync_only: bool 
             "units": all_units
         }
     else:
-        with open(catalog_path, "r", encoding="utf-8") as f:
-            catalog_data = json.load(f)
-            
+        catalog_data = load_catalog(repo_dir)
+
         existing_units = catalog_data.get("units", [])
         unit_map = {u["id"]: u for u in existing_units if "id" in u}
         
@@ -260,8 +262,7 @@ def update_catalog_and_vector_db(new_unit_entries: list = None, sync_only: bool 
         catalog_data["units"] = updated_list
         catalog_data["total_units"] = len(updated_list)
     
-    with open(catalog_path, "w", encoding="utf-8") as f:
-        json.dump(catalog_data, f, ensure_ascii=False, indent=2)
+    save_catalog(repo_dir, catalog_data)
         
     print(f"✅ catalog.json synchronized! Total Units: {catalog_data['total_units']}")
     
@@ -335,9 +336,7 @@ def run_import(
     existing_units = []
     if os.path.exists(catalog_path):
         try:
-            with open(catalog_path, "r", encoding="utf-8") as f:
-                c_data = json.load(f)
-                existing_units = c_data.get("units", [])
+            existing_units = load_catalog(repo_dir).get("units", [])
         except Exception:
             existing_units = []
 

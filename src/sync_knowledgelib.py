@@ -336,7 +336,6 @@ def main():
     args = parser.parse_args()
 
     target_dir = os.path.abspath(args.dir)
-    catalog_file_path = os.path.join(target_dir, "catalog.json")
 
     print(f"🚀 Starting KnowledgeLib web & local sync...")
     print(f"📂 Target Directory: {target_dir}")
@@ -411,8 +410,8 @@ def main():
         "units": merged_units
     }
     
-    with open(catalog_file_path, "w", encoding="utf-8") as f:
-        json.dump(final_catalog, f, ensure_ascii=False, indent=2)
+    from catalog_io import save_catalog
+    save_catalog(target_dir, final_catalog)
         
     print(f"✅ Merged catalog.json saved! Total Units (Remote + Local): {len(merged_units)}")
 
