@@ -1,0 +1,100 @@
+[
+  {
+    "q": "đường cong lợi suất nói gì về nền kinh tế",
+    "gold": [
+      "finance/macro/yield-curve-analysis/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "how to fix GraphQL N+1 queries",
+    "gold": [
+      "software/debugging/graphql-n-plus-1-dataloader/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "đánh giá sức khoẻ chương trình email marketing",
+    "gold": [
+      "business/marketing-ops/email-marketing-health-diagnostic/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "best free-to-play games this year",
+    "gold": [
+      "consumer-electronics/gaming/best-free-to-play-games/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "nên tự động hoá quy trình nào trước",
+    "gold": [
+      "business/operations/process-automation-priority/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "Solidity smart contract security audit checklist",
+    "gold": [
+      "software/security/smart-contract-audit/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "hub Matter nhà thông minh tốt nhất",
+    "gold": [
+      "home/smart-home/smart-home-hubs-matter/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "best quiet desk fans for office",
+    "gold": [
+      "home/office/desk-fans-quiet/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "laptop tốt nhất cho lập trình viên",
+    "gold": [
+      "computing/laptops/laptops-for-developers/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "best white noise machines",
+    "gold": [
+      "home/sleep/white-noise-machines/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "how to design global DNS load balancing",
+    "gold": [
+      "software/system-design/global-dns-load-balancing/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "áp dụng ma trận BCG thế nào",
+    "gold": [
+      "business/frameworks/bcg-growth-share-matrix/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "chuột chơi game tốt nhất dưới 100 đô",
+    "gold": [
+      "consumer-electronics/gaming/gaming-mice-under-100/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  },
+  {
+    "q": "best webcams for remote work",
+    "gold": [
+      "computing/peripherals/webcams-for-remote-work/2026"
+    ],
+    "note": "đối chứng cấp chủ đề, cùng unit với golden_deep"
+  }
+]

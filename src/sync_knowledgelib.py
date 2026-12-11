@@ -221,6 +221,14 @@ def reindex_chromadb(catalog_data: dict, target_dir: str):
       - knowledgelib_units_<model>: embedding đa ngữ (ưu tiên khi nạp được model, xem src/embedding.py).
       - knowledgelib_units   : embedding mặc định của Chroma, giữ làm fallback khi không có model.
     """
+    # Chỉ mục BM25 theo đoạn không cần chromadb; lỗi ở đây không được chặn phần vector.
+    try:
+        import chunk_index
+        total = chunk_index.build(target_dir, catalog_data.get("units", []))
+        print(f"✅ Chunk keyword index built! Total chunks: {total}")
+    except Exception as e:
+        print(f"⚠️ Chunk keyword index skipped ({e})")
+
     try:
         import chromadb
     except ImportError:

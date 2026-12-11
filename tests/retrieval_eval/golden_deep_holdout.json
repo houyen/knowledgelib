@@ -1,0 +1,79 @@
+[
+  {
+    "q": "nên bắt đầu đàm phán trước ngày gia hạn bao nhiêu ngày",
+    "gold": [
+      "business/operations/vendor-negotiation-framework/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  },
+  {
+    "q": "chi phí fully loaded cho một CSM mỗi năm",
+    "gold": [
+      "business/customer-success/customer-success-model-selection/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  },
+  {
+    "q": "why not assign General Accountant seeded role to an integration user",
+    "gold": [
+      "business/erp-integration/oracle-erp-cloud-integration-security-roles/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  },
+  {
+    "q": "máy in resin nào độ phân giải 14 micron để in mô hình nhỏ và trang sức",
+    "gold": [
+      "consumer-electronics/3d-printing/resin-3d-printers/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  },
+  {
+    "q": "where to read the tenant token URL from the .ionapi file",
+    "gold": [
+      "business/erp-integration/infor-ion-api-gateway/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  },
+  {
+    "q": "dồn hơn 60% ngân sách vào thương mại điện tử thì hậu quả gì",
+    "gold": [
+      "business/retail-transformation/retail-transformation-budget-benchmarks/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  },
+  {
+    "q": "403 Forbidden when integration user lacks HCM duty role",
+    "gold": [
+      "business/erp-integration/oracle-hcm-cloud-api/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  },
+  {
+    "q": "TV Mini-LED nào có 4 cổng HDMI 2.1 để chơi game",
+    "gold": [
+      "consumer-electronics/tv/4k-tvs-under-1000/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  },
+  {
+    "q": "wordpress container cannot connect when database host is set to localhost",
+    "gold": [
+      "software/devops/docker-wordpress/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  },
+  {
+    "q": "gửi username password trong mỗi lần gọi REST có vấn đề gì",
+    "gold": [
+      "business/erp-integration/epicor-authentication-customization/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  },
+  {
+    "q": "chỉ tiếp cận sau khi RFP đã công bố thì bất lợi ra sao",
+    "gold": [
+      "consulting/signal-stack/funded-pain-detection/2026"
+    ],
+    "note": "holdout: viết trước khi đo phương án chunk"
+  }
+]

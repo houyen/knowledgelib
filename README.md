@@ -71,11 +71,15 @@ Or invoke the skill in your AI assistant:
 
 ### Search quality and the embedding model
 Search is hybrid: a multilingual vector index (`intfloat/multilingual-e5-base`, ONNX, CPU) fused with BM25 over
-question, aliases, domain and preview. The model (~1 GB) is downloaded once from Hugging Face on first use; without it
+question, aliases, domain and preview, blended with a second BM25 over heading-based chunks of the full body
+(`src/chunk_index.py`, stored in `.chroma_db/chunk_bm25.sqlite`, ~200 MB, rebuilt in full on every re-index; delete the
+file to turn it off). The vector index does not read past the first 300 characters of a unit, so details deep in a
+body are matched by keywords only. The model (~1 GB) is downloaded once from Hugging Face on first use; without it
 the client falls back to the legacy English-only index and BM25.
 
 ```bash
-python3 src/index_health.py --fix                                   # build / refresh the vector index (incremental)
+python3 src/index_health.py --fix                                   # refresh vector (incremental) and chunk indexes
+python3 src/retrieval_eval.py --golden tests/retrieval_eval/golden_deep.json   # details deep inside a unit
 python3 src/retrieval_eval.py                                       # internal-docs golden set
 python3 src/retrieval_eval.py --golden tests/retrieval_eval/golden_general.json
 ```

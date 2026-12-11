@@ -1,0 +1,100 @@
+[
+  {
+    "q": "có nên chỉ dựa vào một mình đường cong lợi suất để dự báo suy thoái, cần chỉ báo nào kèm theo",
+    "gold": [
+      "finance/macro/yield-curve-analysis/2026"
+    ],
+    "note": "chứng cứ 'Sahm Rule' ở ký tự 4789/8831"
+  },
+  {
+    "q": "batch_load_fn with aiodataloader in Graphene",
+    "gold": [
+      "software/debugging/graphql-n-plus-1-dataloader/2026"
+    ],
+    "note": "chứng cứ 'aiodataloader' ở ký tự 3504/18286"
+  },
+  {
+    "q": "chỉ có một hai email chào mừng, chưa có luồng theo hành vi thì được chấm mức mấy",
+    "gold": [
+      "business/marketing-ops/email-marketing-health-diagnostic/2026"
+    ],
+    "note": "chứng cứ 'Basic welcome email' ở ký tự 7917/15984"
+  },
+  {
+    "q": "free wuxia souls-like for solo players without PvP pressure",
+    "gold": [
+      "consumer-electronics/gaming/best-free-to-play-games/2026"
+    ],
+    "note": "chứng cứ 'Where Winds Meet (Free)' ở ký tự 13007/28055"
+  },
+  {
+    "q": "dữ liệu phi cấu trúc trên 500 mục mỗi tháng thì tự động hoá kiểu gì, ROI năm đầu bao nhiêu",
+    "gold": [
+      "business/operations/process-automation-priority/2026"
+    ],
+    "note": "chứng cứ 'unstructured data' ở ký tự 5863/10259"
+  },
+  {
+    "q": "SWC-105 missing access control vulnerable example",
+    "gold": [
+      "software/security/smart-contract-audit/2026"
+    ],
+    "note": "chứng cứ 'SWC-105' ở ký tự 1964/18052"
+  },
+  {
+    "q": "hub nào cần mua thêm dongle USB riêng cho Zigbee và Z-Wave",
+    "gold": [
+      "home/smart-home/smart-home-hubs-matter/2026"
+    ],
+    "note": "chứng cứ 'separate USB dongle' ở ký tự 11088/22866"
+  },
+  {
+    "q": "clip-on fan that grips a surface up to 1.75 inches thick",
+    "gold": [
+      "home/office/desk-fans-quiet/2026"
+    ],
+    "note": "chứng cứ '1.75 inches' ở ký tự 7630/15486"
+  },
+  {
+    "q": "laptop nào hợp chạy nhiều container Docker và cụm K8s bằng kind",
+    "gold": [
+      "computing/laptops/laptops-for-developers/2026"
+    ],
+    "note": "chứng cứ 'kind/k3d' ở ký tự 11210/22474"
+  },
+  {
+    "q": "sound machine with a microphone that adjusts volume to room noise automatically",
+    "gold": [
+      "home/sleep/white-noise-machines/2026"
+    ],
+    "note": "chứng cứ 'Adaptive Sound Technology' ở ký tự 11297/22790"
+  },
+  {
+    "q": "HAProxy resolvers section for DNS discovered backend servers",
+    "gold": [
+      "software/system-design/global-dns-load-balancing/2026"
+    ],
+    "note": "chứng cứ 'resolvers cloudns' ở ký tự 9993/20175"
+  },
+  {
+    "q": "công ty chỉ bán một sản phẩm thì có nên xếp nó vào Dog hay Star để phân bổ vốn không",
+    "gold": [
+      "business/frameworks/bcg-growth-share-matrix/2026"
+    ],
+    "note": "chứng cứ 'single-product company' ở ký tự 5836/9695"
+  },
+  {
+    "q": "chuột 59g dùng cảm biến PAW3395 giá khoảng 40 đô",
+    "gold": [
+      "consumer-electronics/gaming/gaming-mice-under-100/2026"
+    ],
+    "note": "chứng cứ 'MCHOSE G3 V2 Pro' ở ký tự 2023/22199"
+  },
+  {
+    "q": "webcam that accepts 49mm screw-on lens filters",
+    "gold": [
+      "computing/peripherals/webcams-for-remote-work/2026"
+    ],
+    "note": "chứng cứ '49mm' ở ký tự 1938/22975"
+  }
+]

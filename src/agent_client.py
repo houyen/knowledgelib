@@ -15,7 +15,9 @@ sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 from query_miss_log import log_miss
 from embedding import LEGACY_COLLECTION, ML_COLLECTION, load_embedder
-from alias_overlay import load_extra_aliases, merged_aliases
+from alias_overlay import load_extra_aliases
+import chunk_index
+from chunk_index import tokens as _tokens
 
 try:
     import chromadb
@@ -66,6 +68,9 @@ SELF_DOCS_BOOST = 1.03
 # BM25
 BM25_K1 = 1.2
 BM25_B = 0.75
+# Tỷ trọng BM25 theo đoạn (thân bài) so với BM25 phần đầu unit. Đo trên tests/retrieval_eval (2026-12):
+# 0.6 là mức cao nhất không làm tụt R@1/R@5 ở các bộ golden cũ.
+CHUNK_WEIGHT = 0.6
 
 
 def excluded_domains() -> list:
@@ -85,12 +90,6 @@ def is_excluded(unit_id: str = "", domain: str = "") -> bool:
         if uid == d or uid.startswith(d + "/") or dom == d or dom.startswith(d + " >") or dom.startswith(d + "/"):
             return True
     return False
-
-
-def _tokens(text: str) -> list:
-    """Unigram + bigram. Bigram giữ được từ ghép tiếng Việt ("thiết kế", "bàn giao")."""
-    words = re.findall(r"\w+", (text or "").lower())
-    return words + [a + "_" + b for a, b in zip(words, words[1:])]
 
 
 class KnowledgeLibClient:
@@ -199,14 +198,7 @@ class KnowledgeLibClient:
         """Chỉ mục BM25 trong bộ nhớ trên câu hỏi (x3), alias (x2), domain và content_preview."""
         units = [u for u in self.catalog.get("units", []) if u.get("id")]
         extra = load_extra_aliases(self.data_path)  # alias tiếng Việt cho unit tiếng Anh (config/aliases_vi.json)
-        docs = []
-        for unit in units:
-            toks = _tokens(unit.get("canonical_question", "")) * 3
-            for alias in merged_aliases(unit, extra):
-                toks += _tokens(str(alias)) * 2
-            toks += _tokens(re.sub(r"[>_\-/]", " ", unit.get("domain", "") or ""))
-            toks += _tokens(unit.get("content_preview", ""))
-            docs.append(Counter(toks))
+        docs = [chunk_index.doc_terms(u, extra, u.get("content_preview", "")) for u in units]
         n = len(docs)
         lengths = [sum(d.values()) for d in docs]
         avg_len = (sum(lengths) / n) if n else 0.0
@@ -216,14 +208,8 @@ class KnowledgeLibClient:
             df.update(doc.keys())
             for tok, freq in doc.items():
                 postings[tok].append((idx, freq))
-        # IDF theo ngôn ngữ: kho chủ yếu tiếng Anh nên từ tiếng Việt rất phổ biến ("phân tích", "cho")
-        # vẫn hiếm trên toàn kho và được IDF cao, lấn át từ khoá thật (vd "PESTLE"). Token có dấu
-        # được tính IDF trên tập unit có chứa token có dấu, không phải trên toàn kho.
         n_accented = sum(1 for doc in docs if any(not tok.isascii() for tok in doc)) or n
-        idf = {}
-        for tok, cnt in df.items():
-            total = n if tok.isascii() else max(n_accented, cnt)
-            idf[tok] = math.log(1 + (total - cnt + 0.5) / (cnt + 0.5))
+        idf = chunk_index.idf_table(df, n, n_accented)
         return {"units": units, "lengths": lengths, "avg_len": avg_len, "postings": postings, "idf": idf}
 
     def keyword_search(self, query: str, top_k: int = 3) -> list:
@@ -251,6 +237,33 @@ class KnowledgeLibClient:
             results.append(unit_copy)
         return results
 
+    def lexical_search(self, query: str, top_k: int = 3) -> list:
+        """
+        BM25 phần đầu unit (keyword_search) pha với BM25 theo đoạn trên toàn thân bài (chunk_index),
+        mỗi bên chuẩn hoá theo điểm cao nhất; thứ hạng theo "blend". Chưa dựng chỉ mục đoạn thì
+        trả đúng keyword_search.
+        """
+        deep = chunk_index.search(self.data_path, query, BM25_K1, BM25_B)
+        if not deep:
+            return self.keyword_search(query, top_k=top_k)
+        head = {r["id"]: r for r in self.keyword_search(query, top_k=len(self.catalog.get("units", [])))}
+        units = self._bm25["units"]
+        by_id = {u["id"]: u for u in units}
+        deep = {uid: v for uid, v in deep.items() if uid in by_id}  # chỉ mục cũ hơn catalog
+        head_top = max((r["score"] for r in head.values()), default=0.0) or 1.0
+        deep_top = max(deep.values(), default=0.0) or 1.0
+        blend = {
+            uid: (1 - CHUNK_WEIGHT) * (head[uid]["score"] / head_top if uid in head else 0.0)
+            + CHUNK_WEIGHT * deep.get(uid, 0.0) / deep_top
+            for uid in set(head) | set(deep)
+        }
+        results = []
+        for uid in sorted(blend, key=lambda u: (-blend[u], u))[:top_k]:
+            unit = dict(head.get(uid) or {**by_id[uid], "search_type": "keyword", "score": None})
+            unit["blend"] = blend[uid]
+            results.append(unit)
+        return results
+
     def search(self, query: str, top_k: int = 3) -> list:
         """
         Hybrid Search: Vector (ngữ nghĩa, đa ngữ) + BM25 (từ khoá), trộn theo ĐIỂM đã chuẩn hoá
@@ -259,7 +272,7 @@ class KnowledgeLibClient:
         """
         pool_size = max(top_k * 5, FUSION_POOL)
         vec_results = self.vector_search(query, top_k=pool_size)
-        kw_results = self.keyword_search(query, top_k=pool_size)
+        kw_results = self.lexical_search(query, top_k=pool_size)
 
         def _normalize(pairs):
             if not pairs:
@@ -272,8 +285,9 @@ class KnowledgeLibClient:
         vec_norm = _normalize([(r["id"], 1.0 - (r.get("distance") or 0.0)) for r in vec_results])
         # BM25 chuẩn hoá theo điểm cao nhất (giữ tỉ lệ, pool nhỏ không bị kéo về 0);
         # vector phải min-max vì cosine của e5 dồn trong một dải hẹp.
-        kw_top = max((r.get("score") or 0.0 for r in kw_results), default=0.0)
-        kw_norm = {r["id"]: ((r.get("score") or 0.0) / kw_top if kw_top else 0.0) for r in kw_results}
+        kw_scores = {r["id"]: r.get("blend", r.get("score")) or 0.0 for r in kw_results}
+        kw_top = max(kw_scores.values(), default=0.0)
+        kw_norm = {uid: (v / kw_top if kw_top else 0.0) for uid, v in kw_scores.items()}
         if vec_norm and kw_norm:
             w_vec, w_kw = FUSION_ALPHA, 1.0 - FUSION_ALPHA
         else:

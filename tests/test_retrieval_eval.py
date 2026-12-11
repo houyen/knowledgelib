@@ -41,11 +41,13 @@ def test_load_golden_rejects_bad_rows(tmp_path):
         re_.load_golden(str(p))
 
 
-def test_golden_ids_exist_in_catalog():
+@pytest.mark.parametrize("name", ["golden_selfdocs", "golden_deep", "golden_deep_control", "golden_deep_holdout"])
+def test_golden_ids_exist_in_catalog(name):
     """Golden set mục nát (đáp án trỏ unit đã đổi tên/xoá) làm số đo vô nghĩa."""
     with open(os.path.join(ROOT, "catalog.json"), encoding="utf-8") as f:
         known = {u["id"] for u in json.load(f)["units"]}
-    stale = [(r["q"], g) for r in re_.load_golden(GOLDEN) for g in r["gold"] if g not in known]
+    path = os.path.join(ROOT, "tests", "retrieval_eval", f"{name}.json")
+    stale = [(r["q"], g) for r in re_.load_golden(path) for g in r["gold"] if g not in known]
     assert not stale, f"golden trỏ unit không còn trong catalog: {stale}"
 
 
